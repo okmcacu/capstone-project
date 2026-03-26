@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineFind - Movie Discovery</title>
+  <link rel="stylesheet" href="trial.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">CineFind</div>
+      <nav>
+        <a href="#" onclick="showHome()">Home</a>
+        <a href="#" onclick="loadCategory('popular')">Popular</a>
+        <a href="#" onclick="loadCategory('top_rated')">Top Rated</a>
+        <a href="#" onclick="loadCategory('now_playing')">Now Playing</a>
+        <a href="#" onclick="showWatchlist()">Watchlist</a>
+      </nav>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search movies..." onkeypress="if(event.key === 'Enter') searchMovies()">
+        <button onclick="searchMovies()">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 id="pageTitle">Popular Movies</h1>
+    
+    <div id="loading" class="loading">Loading movies...</div>
+    <div id="error" class="error hidden"></div>
+    
+    <div id="moviesGrid" class="movies-grid"></div>
+  </main>
+
+  <!-- Movie Detail Modal -->
+  <div id="movieModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 GDG Beginner Track - Movie Discovery Capstone</p>
+    </div>
+  </footer>
+
+  <script src="trial.js"></script>
+</body>
+</html>
